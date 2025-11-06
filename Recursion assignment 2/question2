@@ -1,0 +1,22 @@
+class Solution {
+    // Function to delete middle element of a stack.
+    public void deleteMid(Stack<Integer> s) {
+        // code here
+        int size=s.size();
+        int middle=size/2;
+        helper(s,middle);
+        
+    }
+    private void helper(Stack<Integer> s,int mid){
+        if(mid==0){
+            s.pop();
+            return;
+        }
+        
+        int top=s.pop();
+        
+        helper(s,mid-1);
+        
+        s.push(top);
+    }
+}
